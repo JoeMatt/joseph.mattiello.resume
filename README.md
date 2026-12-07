@@ -358,13 +358,6 @@ Contributed to EGYWebViewController, an in-app browser component for iOS.
 **Links:**
 - [Project Link](https://github.com/iMokhles/EGYWebViewController)
 
-### Atari Jaguar 240p Test Suite
-
-Maintainer and contributor to the Jaguar 240p Test Suite for display calibration and video output verification on Atari Jaguar hardware. Added new test patterns, bug fixes, and AI-assisted test automation with cross-platform GitHub Actions CI.
-
-**Links:**
-- [Project Repository](https://github.com/JoeMatt/atari_jaguar_240p_test_suite)
-
 ### PokeMini
 
 Contributed to the PokeMini Libretro core, an emulator for the Pokémon Mini handheld, including a fix for buffer overflows with long filename paths (PR #17).
@@ -405,6 +398,14 @@ Development ran on a purpose-built Claude Code harness: per-issue agent guides, 
 
 
 **Links:** [GitHub](https://github.com/libretro/virtualjaguar-libretro) | [Releases](https://github.com/libretro/virtualjaguar-libretro/releases) | [Desktop app](https://jaguar.provenance-emu.com/app.html)
+
+### Atari Jaguar 240p Test Suite
+
+Maintainer of the Atari Jaguar fork of the 240p Test Suite (BitJag's port of Artemio Urbina's suite): 31 PRs merged and 12 releases (v0.6.4 to v1.3.1) between April 19 and 28, 2026.
+Calibration patterns, lag and scroll tests, audio sweeps and hardware probes on one bare-metal cart ROM, in C and Jaguar assembly. Built with Claude Code; Copilot or Qodo reviewed every merged PR. Added PAL/NTSC region switching across 10 procedural pattern functions, EEPROM, Jaguar CD, JagLink and TOM video-mode probes, and a CI smoke test that builds the Virtual Jaguar libretro core and boots each PR's ROM for 60 frames, uploading the last frame as an artifact.
+
+
+**Links:** [GitHub](https://github.com/JoeMatt/atari_jaguar_240p_test_suite) | [Releases](https://github.com/JoeMatt/atari_jaguar_240p_test_suite/releases) | [Screenshots](https://github.com/JoeMatt/atari_jaguar_240p_test_suite#screenshots)
 
 ### Hero Transitions
 
@@ -462,7 +463,7 @@ Submitted major patches to the Pbxbuild tool, enabling conversion of complex Xco
 
 ---
 
-*Last updated: October 14, 2026*
+*Last updated: December 07, 2026*
 
 *This README was automatically generated from my [resume.yaml](resume.yaml) file.*
 

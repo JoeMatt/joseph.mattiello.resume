@@ -45,7 +45,7 @@
                 {% if resume_data.contact.website %}
                 <div class="contact-item">
                     <i class="fas fa-globe"></i>
-                    <span><a href="{{ resume_data.contact.website }}" target="_blank">{{ resume_data.contact.website }}</a></span>
+                    <span><a href="{{ resume_data.contact.website }}" target="_blank">{{ resume_data.contact.website.split('://')[-1].split('?')[0].rstrip('/') }}</a></span>
                 </div>
                 {% endif %}
 

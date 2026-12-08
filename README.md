@@ -60,7 +60,7 @@ Navigate the interactive resume using the following keyboard commands:
 
 📧 Email: mail [at] joemattiello [dot] com
 📱 Phone: +1 xxx-xxx-xxxx
-🌐 Website: [http://joemattiello.dev](http://joemattiello.dev)
+🌐 Website: [joemattiello.dev](https://joemattiello.dev/?for=hire)
 👔 LinkedIn: [](https://www.linkedin.com/in/joemattiello/)
 💻 GitHub: [JoeMatt](https://github.com/JoeMatt)
 

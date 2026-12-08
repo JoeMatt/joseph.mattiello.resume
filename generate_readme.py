@@ -93,7 +93,8 @@ def generate_markdown(resume_data):
             obfuscated_phone = 'xxx-xxx-' + phone[-4:]
             contact_md.append(f"📱 Phone: {obfuscated_phone}")
     if contact.get('website'):
-        contact_md.append(f"🌐 Website: [{contact['website']}]({contact['website']})")
+        site_label = contact['website'].split('://')[-1].split('?')[0].rstrip('/')
+        contact_md.append(f"🌐 Website: [{site_label}]({contact['website']})")
     if contact.get('linkedin'):
         contact_md.append(f"👔 LinkedIn: [{contact['linkedin'].split('/')[-1]}]({contact['linkedin']})")
     if contact.get('github'):

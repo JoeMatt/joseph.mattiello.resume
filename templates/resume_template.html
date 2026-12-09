@@ -60,22 +60,23 @@
                 {% endif %}
             </div>
 
-            <!-- Industry Expertise Section -->
+            {% macro skill_tiers(skills) %}
+                <div class="tiers">
+                    {% for rating, label in [(5, 'Expert'), (4, 'Strong'), (3, 'Working')] %}
+                        {% set tier = skills | selectattr('rating', 'equalto', rating) | sort(attribute='name') | list %}
+                        {% if tier %}
+                        <div class="tier tier-{{ rating }}">
+                            <span class="tier-label">{{ label }}</span>
+                            {% for skill in tier %}<span class="chip">{{ skill.name.split(' (')[0] }}</span> {% endfor %}
+                        </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            {% endmacro %}
+
             <div class="section industry-expertise">
                 <h2>LANGUAGES</h2>
-                <div class="expertise-items">
-                    {% if resume_data.skills and resume_data.skills.programming_languages %}
-                        {% set sorted_skills = resume_data.skills.programming_languages | sort(attribute='name') | sort(attribute='rating', reverse=True) %}
-                        {% for skill in sorted_skills %}
-                            <div class="expertise-item">
-                                <div class="expertise-name">{{ skill.name }}</div>
-                                <div class="expertise-bar-container">
-                                    <div class="expertise-bar" style="width: {{ (skill.rating / 5) * 100 }}%;"></div>
-                                </div>
-                            </div>
-                        {% endfor %}
-                    {% endif %}
-                </div>
+                {% if resume_data.skills and resume_data.skills.programming_languages %}{{ skill_tiers(resume_data.skills.programming_languages) }}{% endif %}
             </div>
 
             <!-- Range Section -->
@@ -93,41 +94,19 @@
             </div>
             {% endif %}
 
-            <!-- Tools & Platforms Section (with bar graphs) -->
-            {% if resume_data.skills and resume_data.skills.tools_platforms %}
-            <div class="section tools-platforms-sidebar">
-                <h2>TOOLS & PLATFORMS</h2>
-                <div class="expertise-items">
-                    {% set sorted_tools = resume_data.skills.tools_platforms | sort(attribute='name') | sort(attribute='rating', reverse=True) %}
-                    {% for skill in sorted_tools %}
-                        <div class="expertise-item">
-                            <div class="expertise-name">{{ skill.name }}</div>
-                            <div class="expertise-bar-container">
-                                <div class="expertise-bar" style="width: {{ (skill.rating / 5) * 100 }}%;"></div>
-                            </div>
-                        </div>
-                    {% endfor %}
-                </div>
+            {% if resume_data.skills and resume_data.skills.sdks_apis %}
+            <div class="section sdks-apis-sidebar">
+                <h2>SDKs & APIs</h2>
+                {{ skill_tiers(resume_data.skills.sdks_apis) }}
             </div>
             {% endif %}
 
-            <!-- SDKs & APIs Section (with bar graphs) -->
-            <div class="section sdks-apis-sidebar">
-                <h2>SDKs & APIs</h2>
-                <div class="expertise-items">
-                    {% if resume_data.skills and resume_data.skills.sdks_apis %}
-                        {% set sorted_skills = resume_data.skills.sdks_apis | sort(attribute='name') | sort(attribute='rating', reverse=True) %}
-                        {% for skill in sorted_skills %}
-                            <div class="expertise-item">
-                                <div class="expertise-name">{{ skill.name }}</div>
-                                <div class="expertise-bar-container">
-                                    <div class="expertise-bar" style="width: {{ (skill.rating / 5) * 100 }}%;"></div>
-                                </div>
-                            </div>
-                        {% endfor %}
-                    {% endif %}
-                </div>
+            {% if resume_data.skills and resume_data.skills.tools_platforms %}
+            <div class="section tools-platforms-sidebar">
+                <h2>TOOLS & PLATFORMS</h2>
+                {{ skill_tiers(resume_data.skills.tools_platforms) }}
             </div>
+            {% endif %}
 
             <!-- Education Section (if available) -->
             {% if resume_data.education %}

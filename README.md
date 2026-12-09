@@ -66,7 +66,7 @@ Navigate the interactive resume using the following keyboard commands:
 
 ## 📝 Summary
 
-iOS engineer and architect with 17+ years on the platform, starting before the SDK shipped. Creator of Provenance, a multi-system emulator on the App Store (388k+ downloads, 6.4k GitHub stars), and of iFly and iCube, Dreamcast and GameCube/Wii emulators with Metal renderers. At Wayfair I work on App Infrastructure: a video compression and caching change worth about $2M a year in bandwidth, plus MCP servers and Claude tooling used by 60+ mobile engineers. Before that, Director of iOS Platform at NewsCorp, leading teams across eight regions. On my own time I ship macOS DriverKit drivers and SwiftUI apps with the same agent tooling, which also put out five Virtual Jaguar releases in 24 days. Three US patents.
+Software engineer and architect with 17+ years shipping on Apple platforms, starting before the iPhone SDK existed, and a range that runs well below the app layer: DriverKit drivers, USB and Thunderbolt protocol reverse engineering, emulator cores in C and C++, Metal renderers, and CI and release infrastructure. Creator of Provenance (App Store, 388k+ downloads, 6.4k GitHub stars), iFly and iCube. At Wayfair I work on App Infrastructure: a video compression and caching change worth about $2M a year in bandwidth, plus MCP servers and Claude tooling used by 60+ mobile engineers. Before that, Director of iOS Platform at NewsCorp, leading teams across eight regions. I now build mostly by directing coding agents. I set the architecture and the tests, and breadth across hardware, operating systems and languages is what lets me ship in areas where I am not the specialist, such as 68000 assembly or a cross-platform C++ desktop app. Three US patents.
 
 ## 💼 Experience
 
@@ -99,6 +99,10 @@ iOS engineer and architect with 17+ years on the platform, starting before the S
 - Creator of Provenance-EMU, a multi-platform video game console emulator for iOS/tvOS/macOS, built entirely in Swift. 100k+ downloads in first few months.
 - Ported dozens of C/C++ emulators to Swift Package Manager, optimized for ARM platforms, and applied various performance and compatibility patches.
 - Developed a full SwiftUI user interface and integrated native iOS features like Spotlight, QuickLook, FileProvider, Stickers, and Siri extensions.
+- Shipped iFly (Dreamcast) and iCube (GameCube/Wii) for iOS and tvOS with Metal renderers. Restored the JIT recompiler on iOS 26 by working with the Trusted Execution Monitor's page rules.
+- Wrote two macOS DriverKit drivers that run with SIP on and no kext: a Thunderbolt driver for the Drobo 8D array, replacing the defunct vendor's kernel extension, and a SCSI peripheral driver that reads SMART data through USB bridges. Each ships with a SwiftUI app and a command-line tool.
+- Maintain the Virtual Jaguar libretro core and wrote its desktop app for macOS, Windows and Linux in C++17 (SDL3, Dear ImGui, OpenGL). Reverse-engineered the Jaguar Voice Modem protocol by disassembling a retail ROM.
+- Built the Claude Code harness these projects run on: per-issue agent guides, worktree-parallel agents, AI review, and regression gates across 23 CI workflows. It shipped five Virtual Jaguar releases in 24 days.
 
 ### Contract iOS Engineer | Fitness AI | New York, NY
 
@@ -232,6 +236,7 @@ iOS engineer and architect with 17+ years on the platform, starting before the S
 | Combine | ⭐⭐⭐⭐ |
 | Core Animation | ⭐⭐⭐⭐ |
 | Core Location / MapKit | ⭐⭐⭐⭐ |
+| DriverKit | ⭐⭐⭐⭐ |
 | RxSwift | ⭐⭐⭐⭐ |
 | StoreKit | ⭐⭐⭐⭐ |
 | Max/MSP | ⭐⭐⭐ |

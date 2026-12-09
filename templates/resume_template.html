@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ resume_data.name }} - Resume</title>
+    <meta name="author" content="{{ resume_data.name }}">
+    <meta name="description" content="{{ resume_data.title }}">
+    <meta name="keywords" content="Swift, iOS, macOS, DriverKit, Metal, C++, emulation, Claude, MCP, AI tooling">
     <link rel="stylesheet" href="static/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
@@ -59,7 +62,7 @@
 
             <!-- Industry Expertise Section -->
             <div class="section industry-expertise">
-                <h2>INDUSTRY EXPERTISE</h2>
+                <h2>LANGUAGES</h2>
                 <div class="expertise-items">
                     {% if resume_data.skills and resume_data.skills.programming_languages %}
                         {% set sorted_skills = resume_data.skills.programming_languages | sort(attribute='name') | sort(attribute='rating', reverse=True) %}
@@ -75,47 +78,20 @@
                 </div>
             </div>
 
-            <!-- Strengths Section -->
+            <!-- Range Section -->
+            {% if resume_data.strengths %}
             <div class="section strengths">
-                <h2>STRENGTHS</h2>
+                <h2>RANGE</h2>
                 <div class="strength-items">
-                    <!-- Extract key strengths from profile or manually define -->
-                    <div class="strength-item">
-                        <div class="strength-icon"><i class="fas fa-brain"></i></div>
-                        <div class="strength-text">
-                            <div class="strength-title">Logical approach to problem-solving</div>
-                        </div>
+                    {% for s in resume_data.strengths %}
+                    <div class="range-item">
+                        <div class="range-title">{{ s.title }}</div>
+                        <div class="range-detail">{{ s.detail }}</div>
                     </div>
-
-                    <div class="strength-item">
-                        <div class="strength-icon"><i class="fas fa-lightbulb"></i></div>
-                        <div class="strength-text">
-                            <div class="strength-title">Initiative: ability to learn new things on your own accord</div>
-                        </div>
-                    </div>
-
-                    <div class="strength-item">
-                        <div class="strength-icon"><i class="fas fa-comments"></i></div>
-                        <div class="strength-text">
-                            <div class="strength-title">Communication skills: can easily demystify technical jargon</div>
-                        </div>
-                    </div>
-
-                    <div class="strength-item">
-                        <div class="strength-icon"><i class="fas fa-users"></i></div>
-                        <div class="strength-text">
-                            <div class="strength-title">Confident at training internal & external stakeholders</div>
-                        </div>
-                    </div>
-
-                    <div class="strength-item">
-                        <div class="strength-icon"><i class="fas fa-chart-line"></i></div>
-                        <div class="strength-text">
-                            <div class="strength-title">Highly analytical: can develop solutions to complex problems</div>
-                        </div>
-                    </div>
+                    {% endfor %}
                 </div>
             </div>
+            {% endif %}
 
             <!-- Tools & Platforms Section (with bar graphs) -->
             {% if resume_data.skills and resume_data.skills.tools_platforms %}
@@ -248,7 +224,7 @@
                     {% for job in resume_data.experience %}
                         <div class="job">
                             <div class="job-title">{{ job.title }}</div>
-                            <div class="company-name">{{ job.company }}</div>
+                            <div class="company-name">{{ job.company }}{% if job.app_store_url %} <a class="company-link" href="{{ job.app_store_url }}">App Store</a>{% endif %}{% for u in job.media_urls or [] %} <a class="company-link" href="{{ u }}">{{ u.split('://')[1].split('/')[0] | replace('www.','') }}</a>{% endfor %}</div>
                             <div class="job-meta">
                                 <div class="job-meta-row">
                                     <span class="job-dates">
@@ -275,11 +251,6 @@
 
             <!-- Languages section moved to sidebar -->
 
-            <!-- Footer -->
-            <div class="footer">
-                <div class="footer-left">www.joemattiello.dev</div>
-                <div class="footer-right"><a href="mailto:mail@joemattiello.com">mail@joemattiello.com</a></div>
-            </div>
         </div>
     </div>
 </body>

@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Joseph Mattiello - Resume</title>
+    <meta name="author" content="Joseph Mattiello">
+    <meta name="description" content="Software Engineer &amp; Architect · Apple Platforms, Systems, AI Tooling">
+    <meta name="keywords" content="Swift, iOS, macOS, DriverKit, Metal, C++, emulation, Claude, MCP, AI tooling">
     <link rel="stylesheet" href="static/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
@@ -54,7 +57,7 @@
 
             <!-- Industry Expertise Section -->
             <div class="section industry-expertise">
-                <h2>INDUSTRY EXPERTISE</h2>
+                <h2>LANGUAGES</h2>
                 <div class="expertise-items">
                     
                         
@@ -126,47 +129,40 @@
                 </div>
             </div>
 
-            <!-- Strengths Section -->
+            <!-- Range Section -->
+            
             <div class="section strengths">
-                <h2>STRENGTHS</h2>
+                <h2>RANGE</h2>
                 <div class="strength-items">
-                    <!-- Extract key strengths from profile or manually define -->
-                    <div class="strength-item">
-                        <div class="strength-icon"><i class="fas fa-brain"></i></div>
-                        <div class="strength-text">
-                            <div class="strength-title">Logical approach to problem-solving</div>
-                        </div>
+                    
+                    <div class="range-item">
+                        <div class="range-title">Drivers and hardware</div>
+                        <div class="range-detail">DriverKit, USB, Thunderbolt, SCSI/ATA, CoreMIDI; protocols reverse-engineered from shipping software</div>
                     </div>
-
-                    <div class="strength-item">
-                        <div class="strength-icon"><i class="fas fa-lightbulb"></i></div>
-                        <div class="strength-text">
-                            <div class="strength-title">Initiative: ability to learn new things on your own accord</div>
-                        </div>
+                    
+                    <div class="range-item">
+                        <div class="range-title">Emulation and graphics</div>
+                        <div class="range-detail">C and C++ cores, JIT on iOS, Metal and OpenGL renderers, 68000 and Jaguar assembly</div>
                     </div>
-
-                    <div class="strength-item">
-                        <div class="strength-icon"><i class="fas fa-comments"></i></div>
-                        <div class="strength-text">
-                            <div class="strength-title">Communication skills: can easily demystify technical jargon</div>
-                        </div>
+                    
+                    <div class="range-item">
+                        <div class="range-title">Agent-driven engineering</div>
+                        <div class="range-detail">MCP servers, Claude Code harnesses, parallel agents, AI review behind CI regression gates</div>
                     </div>
-
-                    <div class="strength-item">
-                        <div class="strength-icon"><i class="fas fa-users"></i></div>
-                        <div class="strength-text">
-                            <div class="strength-title">Confident at training internal & external stakeholders</div>
-                        </div>
+                    
+                    <div class="range-item">
+                        <div class="range-title">Release infrastructure</div>
+                        <div class="range-detail">GitHub Actions, signing and notarization, macOS, Windows and Linux packaging</div>
                     </div>
-
-                    <div class="strength-item">
-                        <div class="strength-icon"><i class="fas fa-chart-line"></i></div>
-                        <div class="strength-text">
-                            <div class="strength-title">Highly analytical: can develop solutions to complex problems</div>
-                        </div>
+                    
+                    <div class="range-item">
+                        <div class="range-title">Leading teams</div>
+                        <div class="range-detail">Director-level platform lead across eight regions; hiring, training, internal SDKs</div>
                     </div>
+                    
                 </div>
             </div>
+            
 
             <!-- Tools & Platforms Section (with bar graphs) -->
             
@@ -300,6 +296,13 @@
                         
                             <div class="expertise-item">
                                 <div class="expertise-name">Core Location / MapKit</div>
+                                <div class="expertise-bar-container">
+                                    <div class="expertise-bar" style="width: 80.0%;"></div>
+                                </div>
+                            </div>
+                        
+                            <div class="expertise-item">
+                                <div class="expertise-name">DriverKit</div>
                                 <div class="expertise-bar-container">
                                     <div class="expertise-bar" style="width: 80.0%;"></div>
                                 </div>
@@ -561,7 +564,7 @@
             <!-- Name and Title -->
             <div class="header-section">
                 <h1>JOSEPH MATTIELLO</h1>
-                <div class="title">Mobile Architect &amp; Engineer</div>
+                <div class="title">Software Engineer &amp; Architect · Apple Platforms, Systems, AI Tooling</div>
             </div>
 
             <!-- Summary Section -->
@@ -569,7 +572,7 @@
                 <h2>SUMMARY</h2>
                 <p>
                 
-                    iOS engineer and architect with 17+ years on the platform, starting before the SDK shipped. Creator of Provenance, a multi-system emulator on the App Store (388k+ downloads, 6.4k GitHub stars), and of iFly and iCube, Dreamcast and GameCube/Wii emulators with Metal renderers. At Wayfair I work on App Infrastructure: a video compression and caching change worth about $2M a year in bandwidth, plus MCP servers and Claude tooling used by 60+ mobile engineers. Before that, Director of iOS Platform at NewsCorp, leading teams across eight regions. On my own time I ship macOS DriverKit drivers and SwiftUI apps with the same agent tooling, which also put out five Virtual Jaguar releases in 24 days. Three US patents.
+                    Software engineer and architect with 17+ years shipping on Apple platforms, starting before the iPhone SDK existed, and a range that runs well below the app layer: DriverKit drivers, USB and Thunderbolt protocol reverse engineering, emulator cores in C and C++, Metal renderers, and CI and release infrastructure. Creator of Provenance (App Store, 388k+ downloads, 6.4k GitHub stars), iFly and iCube. At Wayfair I work on App Infrastructure: a video compression and caching change worth about $2M a year in bandwidth, plus MCP servers and Claude tooling used by 60+ mobile engineers. Before that, Director of iOS Platform at NewsCorp, leading teams across eight regions. I now build mostly by directing coding agents. I set the architecture and the tests, and breadth across hardware, operating systems and languages is what lets me ship in areas where I am not the specialist, such as 68000 assembly or a cross-platform C++ desktop app. Three US patents.
                 
                 </p>
             </div>
@@ -665,6 +668,14 @@
                                     
                                         <li>Developed a full SwiftUI user interface and integrated native iOS features like Spotlight, QuickLook, FileProvider, Stickers, and Siri extensions.</li>
                                     
+                                        <li>Shipped iFly (Dreamcast) and iCube (GameCube/Wii) for iOS and tvOS with Metal renderers. Restored the JIT recompiler on iOS 26 by working with the Trusted Execution Monitor&#39;s page rules.</li>
+                                    
+                                        <li>Wrote two macOS DriverKit drivers that run with SIP on and no kext: a Thunderbolt driver for the Drobo 8D array, replacing the defunct vendor&#39;s kernel extension, and a SCSI peripheral driver that reads SMART data through USB bridges. Each ships with a SwiftUI app and a command-line tool.</li>
+                                    
+                                        <li>Maintain the Virtual Jaguar libretro core and wrote its desktop app for macOS, Windows and Linux in C++17 (SDL3, Dear ImGui, OpenGL). Reverse-engineered the Jaguar Voice Modem protocol by disassembling a retail ROM.</li>
+                                    
+                                        <li>Built the Claude Code harness these projects run on: per-issue agent guides, worktree-parallel agents, AI review, and regression gates across 23 CI workflows. It shipped five Virtual Jaguar releases in 24 days.</li>
+                                    
                                 </ul>
                             
                         </div>
@@ -701,7 +712,7 @@
                     
                         <div class="job">
                             <div class="job-title">Principal iOS Engineer</div>
-                            <div class="company-name">Cameo</div>
+                            <div class="company-name">Cameo <a class="company-link" href="https://apps.apple.com/us/app/cameo-personal-celeb-videos/id1258311581">App Store</a> <a class="company-link" href="https://www.cameo.com/">cameo.com</a></div>
                             <div class="job-meta">
                                 <div class="job-meta-row">
                                     <span class="job-dates">
@@ -735,7 +746,7 @@
                     
                         <div class="job">
                             <div class="job-title">Director iOS Platform (Global HQ)</div>
-                            <div class="company-name">NewsCorp Inc.</div>
+                            <div class="company-name">NewsCorp Inc. <a class="company-link" href="https://apps.apple.com/us/app/knewz-current-us-news-feed/id1484853366">App Store</a></div>
                             <div class="job-meta">
                                 <div class="job-meta-row">
                                     <span class="job-dates">
@@ -799,7 +810,7 @@
                     
                         <div class="job">
                             <div class="job-title">Lead Mobile Architect / Team Lead</div>
-                            <div class="company-name">Hearst Digital News</div>
+                            <div class="company-name">Hearst Digital News <a class="company-link" href="https://apps.apple.com/us/app/san-antonio-express-news/id474259540">App Store</a> <a class="company-link" href="https://www.hearst.com/newspapers">hearst.com</a></div>
                             <div class="job-meta">
                                 <div class="job-meta-row">
                                     <span class="job-dates">
@@ -829,7 +840,7 @@
                     
                         <div class="job">
                             <div class="job-title">Software Engineer (iOS/macOS)</div>
-                            <div class="company-name">Sooloos (Roonlabs)</div>
+                            <div class="company-name">Sooloos (Roonlabs) <a class="company-link" href="https://apps.apple.com/us/app/sooloos/id348003289">App Store</a> <a class="company-link" href="https://roonlabs.com">roonlabs.com</a></div>
                             <div class="job-meta">
                                 <div class="job-meta-row">
                                     <span class="job-dates">
@@ -859,7 +870,7 @@
                     
                         <div class="job">
                             <div class="job-title">Software Engineer (iOS/DevOps)</div>
-                            <div class="company-name">Sense Networks, Inc.</div>
+                            <div class="company-name">Sense Networks, Inc. <a class="company-link" href="https://techcrunch.com/2008/06/09/location-tracking-startup-sense-networks-emerges-from-stealth-to-answer-the-question-where-is-everybody/">techcrunch.com</a> <a class="company-link" href="https://en.wikipedia.org/wiki/Sense_Networks">en.wikipedia.org</a> <a class="company-link" href="https://venturebeat.com/business/cabsense-finds-available-taxis/">venturebeat.com</a></div>
                             <div class="job-meta">
                                 <div class="job-meta-row">
                                     <span class="job-dates">
@@ -944,11 +955,6 @@
 
             <!-- Languages section moved to sidebar -->
 
-            <!-- Footer -->
-            <div class="footer">
-                <div class="footer-left">www.joemattiello.dev</div>
-                <div class="footer-right"><a href="mailto:mail@joemattiello.com">mail@joemattiello.com</a></div>
-            </div>
         </div>
     </div>
 </body>

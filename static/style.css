@@ -496,3 +496,17 @@ body {
         page-break-inside: avoid !important;
     }
 }
+
+.range-item { margin-bottom: 7px; }
+.range-title { font-weight: 600; font-size: 0.85em; color: #1c9c7c; }
+.range-detail { font-size: 0.8em; line-height: 1.4; }
+.company-link { font-size: 0.75em; font-weight: 400; color: #1c9c7c; text-decoration: underline; margin-left: 6px; }
+.sidebar h2, .main-content h2 { bookmark-level: 1; bookmark-label: content(); }
+.job-title { bookmark-level: 2; bookmark-label: content(); }
+h1 { bookmark-level: none; }
+
+@media print {
+    .job { margin-bottom: 11px; }
+    .header-section { margin-bottom: 18px; }
+    .contact-section { margin-bottom: 18px; }
+}

@@ -389,6 +389,46 @@ tvOS & iOS multi-platform emulator. Author and PM.
 
 **Links:** [Website](https://provenance-emu.com)
 
+### iFly
+
+Dreamcast, Naomi and Atomiswave emulator for iPhone, iPad and Apple TV, built on my Flycast fork with a Metal renderer. Runs without JIT. In public beta on TestFlight and by sideload.
+Controller support, Metal shaders, save states, and an Apple Watch VMU. Game imports from self-hosted Emulation Server and RomM libraries are in development.
+
+
+**Links:** [Website](https://ifly-emu.com) | [Releases](https://github.com/JoeMatt/iFly-releases)
+
+### iCube
+
+GameCube and Wii emulator for iPhone and iPad, a Dolphin port with a Metal renderer. Open source, in alpha.
+Brought the JIT recompiler back on iOS 26: the Trusted Execution Monitor will not run a freshly written code page until a debugger has touched it, so iCube has an attached broker touch its 288 MB code region once at startup. Falls back to the cached interpreter when no broker is attached, so it never needs JIT to run.
+
+
+**Links:** [Website](https://icube-emu.com) | [GitHub](https://github.com/Provenance-Emu/iCube)
+
+### Drobo DriverKit
+
+DriverKit driver for the Drobo 8D Thunderbolt array on Apple silicon Macs, replacing the defunct vendor's kernel extension. No kext, no Reduced Security, SIP stays on.
+Ships with a SwiftUI dashboard and menu bar app (drive bays, capacity, rebuild progress, two weeks of per-bay history, alerts to notifications or a webhook) and a `drobo` command for scripts and Prometheus-style monitoring. The management protocol was reverse-engineered from the original software. As far as I know it is the only open driver for the direct-attached Thunderbolt Drobos.
+
+
+**Links:** [Project page](https://joemattiello.dev/drobo-driverkit/) | [GitHub](https://github.com/JoeMatt/drobo-driverkit)
+
+### USBSmart
+
+SMART data for SATA drives in USB docks on Apple silicon Macs, through a read-only DriverKit driver. No kext, no Reduced Security.
+macOS gives user programs no way to send ATA commands to a disk behind a USB bridge, so smartctl fails there. USBSmart subclasses Apple's SCSI peripheral driver from user space, so the disk mounts and performs as before while the driver answers IDENTIFY and SMART requests. Includes a `usbsmart` command, a smartctl hand-off, and remote scans of a paired Mac.
+
+
+**Links:** [Project page](https://joemattiello.dev/usbsmart/) | [GitHub](https://github.com/JoeMatt/usbsmart)
+
+### DriveManager
+
+macOS dashboard for external drives: which drive is on which port and hub, its volumes, speed and free space. Verified copies between drives. Signed and notarized.
+SwiftUI app with three views of the same inventory (Rack, Wiring, Wall), live plug and unplug updates, a speed test, and a copy engine that checksums with SHA-256 while reading and reads the destination back to verify. Shows SMART health from USBSmart and bay data from Drobo DriverKit, and manages drives on a paired Mac through DriveLink, my Swift package for Bonjour discovery, code pairing and an encrypted channel (X25519, HKDF-SHA256, ChaCha20-Poly1305).
+
+
+**Links:** [Project page](https://joemattiello.dev/DriveManager/) | [GitHub](https://github.com/JoeMatt/DriveManager) | [DriveLink](https://github.com/JoeMatt/drivelink)
+
 ### Virtual Jaguar (libretro)
 
 Maintainer of the hard-forked Atari Jaguar core and author of its desktop app for macOS, Windows and Linux (v3.9.0). The first cross-platform open-source Jaguar CD emulation and the first shipped Jaguar Voice Modem emulation; 1,559 commits since v2.3.2.
@@ -463,7 +503,7 @@ Submitted major patches to the Pbxbuild tool, enabling conversion of complex Xco
 
 ---
 
-*Last updated: December 07, 2026*
+*Last updated: December 09, 2026*
 
 *This README was automatically generated from my [resume.yaml](resume.yaml) file.*
 

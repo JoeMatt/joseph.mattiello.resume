@@ -6,7 +6,7 @@ contact:
   github: https://github.com/JoeMatt
   email: mail@joemattiello.com
 
-profile: "Engineering Leader and Mobile Architect, 17+ years iOS — started before the SDK shipped. Creator of Provenance EMU (App Store, 388k+ downloads, 6.3k stars). Three US patents (Sense Networks). Previously Director of iOS Platform at NewsCorp, leading an 8-region global team. Currently on Wayfair's App Infrastructure team — ~$2M/year in bandwidth savings, custom MCP servers and AI tooling for 60+ mobile engineers. The same agent tooling shipped five Virtual Jaguar emulator releases in 24 days. Selectively considering Head of AI Platform / VP Engineering / Director / CTO roles plus a small number of consulting engagements. Details at joemattiello.dev."
+profile: "iOS engineer and architect with 17+ years on the platform, starting before the SDK shipped. Creator of Provenance, a multi-system emulator on the App Store (388k+ downloads, 6.4k GitHub stars), and of iFly and iCube, Dreamcast and GameCube/Wii emulators with Metal renderers. At Wayfair I work on App Infrastructure: a video compression and caching change worth about $2M a year in bandwidth, plus MCP servers and Claude tooling used by 60+ mobile engineers. Before that, Director of iOS Platform at NewsCorp, leading teams across eight regions. On my own time I ship macOS DriverKit drivers and SwiftUI apps with the same agent tooling, which also put out five Virtual Jaguar releases in 24 days. Three US patents."
 
 experience:
   - company: Wayfair
@@ -145,12 +145,15 @@ experience:
 
 personal_projects:
   - name: Provenance
+    featured: true
+    stats: "6.4k stars"
     description: tvOS & iOS multi-platform emulator. Author and PM.
     app_store_link: ""
     links:
       - title: Website
         url: https://provenance-emu.com
   - name: iFly
+    featured: true
     description: |
       Dreamcast, Naomi and Atomiswave emulator for iPhone, iPad and Apple TV, built on my Flycast fork with a Metal renderer. Runs without JIT. In public beta on TestFlight and by sideload.
       Controller support, Metal shaders, save states, and an Apple Watch VMU. Game imports from self-hosted Emulation Server and RomM libraries are in development.
@@ -161,6 +164,7 @@ personal_projects:
       - title: Releases
         url: https://github.com/JoeMatt/iFly-releases
   - name: iCube
+    featured: true
     description: |
       GameCube and Wii emulator for iPhone and iPad, a Dolphin port with a Metal renderer. Open source, in alpha.
       Brought the JIT recompiler back on iOS 26: the Trusted Execution Monitor will not run a freshly written code page until a debugger has touched it, so iCube has an attached broker touch its 288 MB code region once at startup. Falls back to the cached interpreter when no broker is attached, so it never needs JIT to run.
@@ -171,6 +175,7 @@ personal_projects:
       - title: GitHub
         url: https://github.com/Provenance-Emu/iCube
   - name: Drobo DriverKit
+    featured: true
     description: |
       DriverKit driver for the Drobo 8D Thunderbolt array on Apple silicon Macs, replacing the defunct vendor's kernel extension. No kext, no Reduced Security, SIP stays on.
       Ships with a SwiftUI dashboard and menu bar app (drive bays, capacity, rebuild progress, two weeks of per-bay history, alerts to notifications or a webhook) and a `drobo` command for scripts and Prometheus-style monitoring. The management protocol was reverse-engineered from the original software. As far as I know it is the only open driver for the direct-attached Thunderbolt Drobos.
@@ -181,6 +186,7 @@ personal_projects:
       - title: GitHub
         url: https://github.com/JoeMatt/drobo-driverkit
   - name: USBSmart
+    featured: true
     description: |
       SMART data for SATA drives in USB docks on Apple silicon Macs, through a read-only DriverKit driver. No kext, no Reduced Security.
       macOS gives user programs no way to send ATA commands to a disk behind a USB bridge, so smartctl fails there. USBSmart subclasses Apple's SCSI peripheral driver from user space, so the disk mounts and performs as before while the driver answers IDENTIFY and SMART requests. Includes a `usbsmart` command, a smartctl hand-off, and remote scans of a paired Mac.
@@ -191,6 +197,7 @@ personal_projects:
       - title: GitHub
         url: https://github.com/JoeMatt/usbsmart
   - name: DriveManager
+    featured: true
     description: |
       macOS dashboard for external drives: which drive is on which port and hub, its volumes, speed and free space. Verified copies between drives. Signed and notarized.
       SwiftUI app with three views of the same inventory (Rack, Wiring, Wall), live plug and unplug updates, a speed test, and a copy engine that checksums with SHA-256 while reading and reads the destination back to verify. Shows SMART health from USBSmart and bay data from Drobo DriverKit, and manages drives on a paired Mac through DriveLink, my Swift package for Bonjour discovery, code pairing and an encrypted channel (X25519, HKDF-SHA256, ChaCha20-Poly1305).
@@ -203,6 +210,7 @@ personal_projects:
       - title: DriveLink
         url: https://github.com/JoeMatt/drivelink
   - name: Virtual Jaguar (libretro)
+    featured: true
     description: |
       Maintainer of the hard-forked Atari Jaguar core and author of its desktop app for macOS, Windows and Linux (v3.9.0). The first cross-platform open-source Jaguar CD emulation and the first shipped Jaguar Voice Modem emulation; 1,559 commits since v2.3.2.
       Revived from an abandoned upstream. All 10 locally-available CD titles boot to game code under both HLE and real BIOS. The Voice Modem protocol was reverse-engineered by disassembling the retail Ultra Vortek ROM, and Ultra Vortek modem netplay is verified on two physical iOS devices. Also JagLink/CatBox link play over TCP and RetroArch netplay, 2x internal resolution with real supersampling, full-precision gouraud rendering, JagGD cartridge support, and Team Tap / Pro Controller / 6D peripherals.
@@ -217,6 +225,7 @@ personal_projects:
       - title: Desktop app
         url: https://jaguar.provenance-emu.com/app.html
   - name: Atari Jaguar 240p Test Suite
+    featured: true
     description: |
       Maintainer of the Atari Jaguar fork of the 240p Test Suite (BitJag's port of Artemio Urbina's suite): 31 PRs merged and 12 releases (v0.6.4 to v1.3.1) between April 19 and 28, 2026.
       Calibration patterns, lag and scroll tests, audio sweeps and hardware probes on one bare-metal cart ROM, in C and Jaguar assembly. Built with Claude Code; Copilot or Qodo reviewed every merged PR. Added PAL/NTSC region switching across 10 procedural pattern functions, EEPROM, Jaguar CD, JagLink and TOM video-mode probes, and a CI smoke test that builds the Virtual Jaguar libretro core and boots each PR's ROM for 60 frames, uploading the last frame as an artifact.
@@ -229,6 +238,8 @@ personal_projects:
       - title: Screenshots
         url: https://github.com/JoeMatt/atari_jaguar_240p_test_suite#screenshots
   - name: Hero Transitions
+    featured: true
+    stats: "22k stars"
     description: Maintained and contributed to Hero, a library for building custom view controller transitions in Swift.
     app_store_link: ""
     links:
@@ -287,6 +298,8 @@ personal_projects:
 
 open_source_contributions:
   - name: UTM
+    featured: true
+    stats: "37k stars"
     description: Contributed a pull request to UTM, a popular virtual machine host for iOS and macOS.
     app_store_link: ""
     links:
@@ -294,7 +307,9 @@ open_source_contributions:
       url: https://getutm.app/
     - title: "PR #3055"
       url: https://github.com/utmapp/UTM/pull/3055
-  - name: retroarch
+  - name: RetroArch
+    featured: true
+    stats: "14.8k stars"
     description: "Wrote the AVFoundation camera driver for iOS/macOS/tvOS, credited by name in the commit that upstreamed it. Also authored and merged four more PRs directly, the CoreMIDI, CoreLocation, and CoreAudio microphone drivers (iOS/macOS, plus a later macOS-specific split)."
     app_store_link: ""
     links:
@@ -311,6 +326,7 @@ open_source_contributions:
     - title: "PR #17990 (macOS CoreAudio microphone split)"
       url: https://github.com/libretro/RetroArch/pull/17990
   - name: reicast
+    featured: true
     description: Contributed UIKit UI to reicast, a popular emulator for the Sega Dreamcast.
     app_store_link: ""
     links:
@@ -319,12 +335,15 @@ open_source_contributions:
     - title: Flycast (Successor)
       url: https://github.com/flyinghead/flycast
   - name: RxRealm (RxSwiftCommunity)
+    featured: true
+    stats: "1.2k stars"
     description: Maintainer and contributor to RxRealm, providing RxSwift bindings for Realm Swift within the RxSwiftCommunity.
     app_store_link: ""
     links:
     - title: Project Repository
       url: https://github.com/RxSwiftCommunity/RxRealm
   - name: XMLCoder
+    featured: true
     description: Contributed multiple significant pull requests to XMLCoder, a Swift library for encoding and decoding XML using Codable, including attributed intrinsic value coding and dynamic node encoding enhancements.
     app_store_link: ""
     links:
@@ -349,6 +368,7 @@ open_source_contributions:
     - title: "Pull Request #150"
       url: https://github.com/nythepegasus/SideJITServer/pull/150
   - name: Mono
+    featured: true
     description: Authored C# wrappers by hand for CoreMIDI, CoreAudio, and other Apple Foundation frameworks for MonoMac (now part of Xamarin/MAUI), including key contributions merged via pull requests.
     app_store_link: ""
     links:

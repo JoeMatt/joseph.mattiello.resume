@@ -66,7 +66,7 @@ Navigate the interactive resume using the following keyboard commands:
 
 ## 📝 Summary
 
-Engineering Leader and Mobile Architect, 17+ years iOS — started before the SDK shipped. Creator of Provenance EMU (App Store, 388k+ downloads, 6.3k stars). Three US patents (Sense Networks). Previously Director of iOS Platform at NewsCorp, leading an 8-region global team. Currently on Wayfair's App Infrastructure team — ~$2M/year in bandwidth savings, custom MCP servers and AI tooling for 60+ mobile engineers. The same agent tooling shipped five Virtual Jaguar emulator releases in 24 days. Selectively considering Head of AI Platform / VP Engineering / Director / CTO roles plus a small number of consulting engagements. Details at joemattiello.dev.
+iOS engineer and architect with 17+ years on the platform, starting before the SDK shipped. Creator of Provenance, a multi-system emulator on the App Store (388k+ downloads, 6.4k GitHub stars), and of iFly and iCube, Dreamcast and GameCube/Wii emulators with Metal renderers. At Wayfair I work on App Infrastructure: a video compression and caching change worth about $2M a year in bandwidth, plus MCP servers and Claude tooling used by 60+ mobile engineers. Before that, Director of iOS Platform at NewsCorp, leading teams across eight regions. On my own time I ship macOS DriverKit drivers and SwiftUI apps with the same agent tooling, which also put out five Virtual Jaguar releases in 24 days. Three US patents.
 
 ## 💼 Experience
 
@@ -253,7 +253,7 @@ Contributed a pull request to UTM, a popular virtual machine host for iOS and ma
 - [Project Link](https://getutm.app/)
 - [PR #3055](https://github.com/utmapp/UTM/pull/3055)
 
-### retroarch
+### RetroArch
 
 Wrote the AVFoundation camera driver for iOS/macOS/tvOS, credited by name in the commit that upstreamed it. Also authored and merged four more PRs directly, the CoreMIDI, CoreLocation, and CoreAudio microphone drivers (iOS/macOS, plus a later macOS-specific split).
 

@@ -171,27 +171,40 @@
             </div>
             {% endif %}
 
+            {% macro best_link(project) -%}
+                {%- set ns = namespace(url='') -%}
+                {%- for link in project.links or [] -%}
+                    {%- if not ns.url and ('PR' in link.title or 'Pull' in link.title) -%}{%- set ns.url = link.url -%}{%- endif -%}
+                {%- endfor -%}
+                {%- if not ns.url and project.links -%}{%- set ns.url = project.links[0].url -%}{%- endif -%}
+                {{- ns.url -}}
+            {%- endmacro %}
+            {% macro featured_item(project) %}
+                    <div class="opensource-item">
+                        <div class="opensource-name">{{ project.name }}{% if project.stats %} <span class="item-stats">{{ project.stats }}</span>{% endif %}</div>
+                        <div class="opensource-description">{{ project.description.split('\n')[0] | truncate(260) }}</div>
+                        {% if project.links %}
+                        <div class="opensource-links">
+                            {% for link in project.links %}<a href="{{ link.url }}" target="_blank">{{ link.title.split(' (')[0] }}</a>{% if not loop.last %} &middot; {% endif %}{% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+            {% endmacro %}
+            {% macro compact_list(label, projects) %}
+                    {% if projects %}
+                    <div class="compact-list"><span class="compact-label">{{ label }}</span>
+                        {% for project in projects %}<a href="{{ best_link(project) }}" target="_blank">{{ project.name.split(' (')[0] }}</a>{% if not loop.last %} &middot; {% endif %}{% endfor %}
+                    </div>
+                    {% endif %}
+            {% endmacro %}
+
             <!-- Personal Projects -->
             {% if resume_data.personal_projects %}
             <div class="section projects-sidebar">
                 <h2>PROJECTS</h2>
                 <div class="projects-items">
-                    {% for project in resume_data.personal_projects %}
-                    <div class="project-item">
-                        <div class="project-name">{{ project.name }}</div>
-                        <div class="project-description">{% if '\n' in project.description %}{{ project.description.split('\n')[0] | truncate(260) }}{% else %}{{ project.description | truncate(80) }}{% endif %}</div>
-                        {% if project.technologies %}
-                        <div class="project-tech">
-                            <i class="fas fa-code"></i> {{ project.technologies | join(', ') | truncate(40) }}
-                        </div>
-                        {% endif %}
-                        {% if project.app_store_link and project.app_store_link != "" %}
-                        <div class="project-link">
-                            <a href="{{ project.app_store_link }}" target="_blank"><i class="fab fa-app-store-ios"></i> App Store</a>
-                        </div>
-                        {% endif %}
-                    </div>
-                    {% endfor %}
+                    {% for project in resume_data.personal_projects if project.featured %}{{ featured_item(project) }}{% endfor %}
+                    {{ compact_list('Earlier work:', resume_data.personal_projects | rejectattr('featured') | list) }}
                 </div>
             </div>
             {% endif %}
@@ -201,21 +214,8 @@
             <div class="section opensource-sidebar">
                 <h2>OPEN SOURCE</h2>
                 <div class="opensource-items">
-                    {% for project in resume_data.open_source_contributions %}
-                    <div class="opensource-item">
-                        <div class="opensource-name">{{ project.name }}</div>
-                        <div class="opensource-description">{{ project.description | truncate(80) }}</div>
-                        {% if project.links %}
-                        <div class="opensource-links">
-                            {% for link in project.links %}
-                            <div class="opensource-link">
-                                <a href="{{ link.url }}" target="_blank"><i class="fas fa-external-link-alt"></i> {{ link.title }}</a>
-                            </div>
-                            {% endfor %}
-                        </div>
-                        {% endif %}
-                    </div>
-                    {% endfor %}
+                    {% for project in resume_data.open_source_contributions if project.featured %}{{ featured_item(project) }}{% endfor %}
+                    {{ compact_list('Also contributed to:', resume_data.open_source_contributions | rejectattr('featured') | list) }}
                 </div>
             </div>
             {% endif %}

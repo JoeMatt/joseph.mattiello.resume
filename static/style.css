@@ -331,31 +331,42 @@ body {
     margin-bottom: 3px;
 }
 
-.opensource-links {
-    margin-top: 3px;
-}
-
-.opensource-link {
+.opensource-links, .compact-list {
     font-size: 0.8em;
-    margin-bottom: 2px;
-    display: inline-block;
-    margin-right: 10px;
+    line-height: 1.5;
+    margin-top: 3px;
+    overflow-wrap: anywhere;
 }
 
-.opensource-link a {
+.opensource-links a, .compact-list a {
     color: #333;
-    text-decoration: none;
+    text-decoration: underline;
+    text-decoration-color: #9ccfc4;
+}
+
+.compact-label {
+    font-weight: 600;
+    color: #1c9c7c;
+}
+
+.item-stats {
+    font-weight: 400;
+    font-size: 0.85em;
+    color: #666;
     white-space: nowrap;
 }
 
-.opensource-link a:hover {
-    color: #1c9c7c;
-    text-decoration: underline;
+.sidebar {
+    overflow-wrap: break-word;
 }
 
-.opensource-link i {
-    font-size: 0.9em;
-    margin-right: 3px;
+.opensource-item, .job-title, .company-name, .job-meta {
+    page-break-inside: avoid;
+    page-break-after: avoid;
+}
+
+.opensource-item {
+    page-break-after: auto;
 }
 
 /* Personal Projects Section - Sidebar */

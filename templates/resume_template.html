@@ -52,6 +52,13 @@
                 </div>
                 {% endif %}
 
+                {%- if resume_data.contact.portfolio %}
+                <div class="contact-item">
+                    <i class="fas fa-file-pdf"></i>
+                    <span><a href="{{ resume_data.contact.portfolio }}">Engineering portfolio (PDF)</a></span>
+                </div>
+                {% endif -%}
+
                 {% if resume_data.contact.location %}
                 <div class="contact-item">
                     <i class="fas fa-map-marker-alt"></i>

@@ -3,3 +3,5 @@ PyLaTeX>=1.4.1
 
 Jinja2>=3.0
 WeasyPrint>=50.0
+reportlab>=4.2
+pypdf>=5

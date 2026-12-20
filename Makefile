@@ -8,12 +8,19 @@
 .PHONY: all html latex md markdown clean
 
 # Default target
-all: html latex md
+all: html latex md portfolio
+
+.PHONY: portfolio
+portfolio:
+	python generate_portfolio.py
 
 # Generate HTML resume
+ifeq ($(shell uname -s),Darwin)
+PDF_ENV := DYLD_FALLBACK_LIBRARY_PATH=$(shell brew --prefix)/lib:$(DYLD_FALLBACK_LIBRARY_PATH)
+endif
 html:
 	@echo "Generating HTML resume..."
-	python generate_html_resume.py
+	$(PDF_ENV) python generate_html_resume.py
 	@echo "HTML resume generated successfully!"
 
 # Generate LaTeX resume (placeholder)
@@ -33,14 +40,15 @@ markdown:
 # Clean generated files
 clean:
 	@echo "Cleaning generated files..."
-	rm -f output/resume.html output/resume.pdf README.md
+	rm -f output/resume.html output/resume.pdf output/portfolio.pdf README.md
 	@echo "Cleaned generated files."
 
 # Help target
 help:
 	@echo "Available targets:"
-	@echo "  make          - Generate all resume formats (HTML, LaTeX, Markdown)"
-	@echo "  make html     - Generate HTML resume"
+	@echo "  make          - Generate resume and portfolio"
+	@echo "  make html     - Generate HTML and PDF resume"
+	@echo "  make portfolio - Generate portfolio PDF"
 	@echo "  make latex    - Generate LaTeX resume (not yet implemented)"
 	@echo "  make md       - Generate Markdown README"
 	@echo "  make markdown - Same as 'make md'"

@@ -131,26 +131,17 @@ jobs:
           echo "Running PDF generation script..."
           # Python will inherit DYLD_LIBRARY_PATH from the environment
           python generate_html_resume.py
-          
-          # Check if resume.pdf was created
-          if [ ! -f output/resume.pdf ]; then
-            echo "Error: resume.pdf not found in output directory"
-            exit 1
-          fi
+          python generate_portfolio.py
+          python verify_pdfs.py
 
-      - name: Prepare PDF Artifact
-        id: pdf_artifact_prep
-        run: |
-          PDF_PATH="output/resume.pdf"
-          PDF_ARTIFACT_NAME="resume.pdf"
-          echo "pdf_path=${PDF_PATH}" >> $GITHUB_OUTPUT
-          echo "pdf_artifact_name=${PDF_ARTIFACT_NAME}" >> $GITHUB_OUTPUT
-
-      - name: Upload PDF artifact
+      - name: Upload both PDFs
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ steps.pdf_artifact_prep.outputs.pdf_artifact_name }} # This will be 'resume.pdf'
-          path: ${{ steps.pdf_artifact_prep.outputs.pdf_path }} # This will be 'output/resume.pdf'
+          name: application-pdfs
+          if-no-files-found: error
+          path: |
+            output/resume.pdf
+            output/portfolio.pdf
 
   create_release:
     name: Create GitHub Release
@@ -198,7 +189,7 @@ jobs:
       - name: Download PDF artifact
         uses: actions/download-artifact@v4
         with:
-          name: resume.pdf # Matches the 'name' used in upload-artifact for PDF
+          name: application-pdfs
           # Artifact will be downloaded to the root of the workspace
 
       - name: Create GitHub Release
@@ -208,11 +199,13 @@ jobs:
           name: Release ${{ steps.versioning.outputs.new_tag }}
           body: |
             Automated release for version ${{ steps.versioning.outputs.new_tag }}.
-            Contains macOS Universal (arm64 + x86_64) executable and PDF resume.
+            Contains the macOS arm64 executable, resume and engineering portfolio.
           draft: false
           prerelease: false
           files: |
             joseph.mattiello.resume-macos-arm64.tar.gz
             resume.pdf
+            portfolio.pdf
+          fail_on_unmatched_files: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -97,6 +97,8 @@ def generate_markdown(resume_data):
         contact_md.append(f"🌐 Website: [{site_label}]({contact['website']})")
     if contact.get('linkedin'):
         contact_md.append(f"👔 LinkedIn: [{contact['linkedin'].split('/')[-1]}]({contact['linkedin']})")
+    if contact.get('portfolio'):
+        contact_md.append(f"[Engineering portfolio (PDF)]({contact['portfolio']})")
     if contact.get('github'):
         contact_md.append(f"💻 GitHub: [{contact['github'].split('/')[-1]}]({contact['github']})")
 

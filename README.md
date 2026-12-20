@@ -62,6 +62,7 @@ Navigate the interactive resume using the following keyboard commands:
 📱 Phone: +1 xxx-xxx-xxxx
 🌐 Website: [joemattiello.dev](https://joemattiello.dev/?for=hire)
 👔 LinkedIn: [](https://www.linkedin.com/in/joemattiello/)
+[Engineering portfolio (PDF)](https://github.com/JoeMatt/joseph.mattiello.resume/releases/latest/download/portfolio.pdf)
 💻 GitHub: [JoeMatt](https://github.com/JoeMatt)
 
 ## 📝 Summary
@@ -508,7 +509,7 @@ Submitted major patches to the Pbxbuild tool, enabling conversion of complex Xco
 
 ---
 
-*Last updated: December 09, 2026*
+*Last updated: December 20, 2026*
 
 *This README was automatically generated from my [resume.yaml](resume.yaml) file.*
 

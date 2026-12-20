@@ -12,7 +12,20 @@ links = [
 ]
 if url not in links or not url.endswith("/releases/latest/download/portfolio.pdf"):
     raise ValueError("Missing latest portfolio download on resume page one")
-if len(portfolio.pages) != 6 or any(
-    not page.images or not page.extract_text() for page in portfolio.pages
-):
-    raise ValueError("Expected six illustrated portfolio pages")
+
+pages = portfolio.pages
+if len(pages) != 11 or len(portfolio.outline) != 11:
+    raise ValueError("Expected ten projects and a bookmarked index")
+if "Project index" not in pages[-1].extract_text():
+    raise ValueError("Missing project index")
+for i, page in enumerate(pages):
+    if i < 10 and (not page.images or not page.extract_text()):
+        raise ValueError(f"Missing illustration or text on page {i + 1}")
+    destinations = [
+        a.get_object()["/Dest"][0].idnum
+        for a in page.get("/Annots", [])
+        if "/Dest" in a.get_object()
+    ]
+    expected = pages[:10] if i == 10 else [pages[-1]]
+    if destinations != [target.indirect_reference.idnum for target in expected]:
+        raise ValueError(f"Broken project navigation on page {i + 1}")

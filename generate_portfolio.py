@@ -264,8 +264,22 @@ for x, path, label, dest in [
 ]:
     pic(path, dest, x, 228, 86, 130)
     line(x, 67, label, 10, "Helvetica-Bold", accent, dest)
+page("Sense Networks", "LOCATION DATA   /   2008–2010", True)
+cab = "https://venturebeat.com/business/cabsense-finds-available-taxis/"
+patent = "https://patents.google.com/patent/US8224766B2/en"
+copy(
+    "Sense Networks",
+    [
+        "I designed and built the entire Citysense iPhone app myself, starting before Apple released the SDK. It mapped activity in San Francisco.",
+        "Both apps used our location analytics. For CabSense I built the Quartz radar view that helped New Yorkers pick a street corner to hail a taxi.",
+        "I also helped deploy and maintain the Hadoop infrastructure our team used for big data analysis, including work on de-anonymizing cellular location records with hashed IDs.",
+    ],
+    [("US Patent 8,224,766", patent), ("CabSense coverage", cab)],
+)
+pic("citysense.png", "https://www.wired.com/2009/03/theres-gold-in/", 340, 226)
+pic("cabsense.png", cab, 580, 226)
 ip = git + "JoeMatt/iphreak"
-page("iPhreak", "ORIGINAL IPHONE   /   2007", True)
+page("iPhreak", "ORIGINAL IPHONE   /   2007")
 copy(
     "iPhreak",
     [
@@ -283,18 +297,6 @@ for x, asset, label in [
 ]:
     pic(asset, ip, x, 112, 126, 54)
     line(x, 111, label, 10, "Helvetica-Bold", accent, ip)
-page("Citysense and CabSense", "ARCHIVE   /   2008–2010")
-cab = "https://venturebeat.com/business/cabsense-finds-available-taxis/"
-copy(
-    "Sense Networks",
-    [
-        "I designed and built Citysense for the iPhone before Apple released the SDK. The map (left) shows activity in San Francisco. My work on the backend analysis also led to patents.",
-        "CabSense helped people pick a street corner to hail a taxi. I built the Radar view (right) in Quartz with pre-rendered assets, and wrote reusable C and Cocoa libraries for developers working with the data.",
-    ],
-    [("CabSense coverage", cab)],
-)
-pic("citysense.png", "https://www.wired.com/2009/03/theres-gold-in/", 340, 226)
-pic("cabsense.png", cab, 580, 226)
 page("Sooloos", "AUDIO   /   2010–2012", True)
 sool = "https://apps.apple.com/us/app/sooloos/id348003289"
 copy(
@@ -341,8 +343,8 @@ for i, (title, detail) in enumerate(
         ("iFly", "Dreamcast VMU on Apple Watch"),
         ("iCube", "GameCube and Wii on iOS"),
         ("Virtual Jaguar", "Jaguar CD and regression testing"),
+        ("Sense Networks", "Hadoop and location data privacy"),
         ("iPhreak", "Before the iPhone SDK"),
-        ("Citysense and CabSense", "Mapping activity in real time"),
         ("Sooloos", "Networked audio and playback"),
         ("Max for Live", "MIDI editors for hardware synths"),
     ]
